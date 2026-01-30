@@ -18,6 +18,8 @@ import {
   Check,
   Loader2,
   Sparkles,
+  ExternalLink,
+  CheckCircle2,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
@@ -25,13 +27,12 @@ import { cn } from '@/lib/utils'
 const AGENT_ID = '697c7a425e4abfa0b0e15d1c'
 const MAX_CHARS = 500
 
-// TypeScript interfaces from actual_test_response
+// TypeScript interfaces from raw_test_response
 interface AgentResult {
-  advice: string
-  reasoning: string
-  relevant_examples: string[]
-  action_items: string[]
-  musk_quote: string
+  answer: string
+  twitter_post: string
+  twitter_posted: boolean
+  twitter_url: string | null
 }
 
 interface AgentResponse {
@@ -61,10 +62,10 @@ interface ChatSession {
 
 // Suggested prompts for welcome state
 const SUGGESTED_PROMPTS = [
-  'How do I scale my startup?',
-  'First-principles thinking for my problem',
-  'How to make tough decisions',
-  'Should I pivot or persist?',
+  'Should I raise funding or bootstrap?',
+  'How do I hire the right people?',
+  'Is my product ready to launch?',
+  'How to handle rapid growth?',
 ]
 
 // Message bubble component
@@ -73,7 +74,7 @@ function MessageBubble({ message, onCopy }: { message: Message; onCopy: (text: s
   const isUser = message.role === 'user'
 
   const handleCopy = () => {
-    const textToCopy = isUser ? message.content : message.agentResponse?.result.advice || message.content
+    const textToCopy = isUser ? message.content : message.agentResponse?.result.answer || message.content
     onCopy(textToCopy)
     setCopied(true)
     setTimeout(() => setCopied(false), 2000)
@@ -94,7 +95,7 @@ function MessageBubble({ message, onCopy }: { message: Message; onCopy: (text: s
     )
   }
 
-  // Assistant message with structured response
+  // Assistant message with new concise structure
   const response = message.agentResponse
 
   return (
@@ -108,61 +109,43 @@ function MessageBubble({ message, onCopy }: { message: Message; onCopy: (text: s
         <div className="bg-[#151515] border border-gray-800 rounded-2xl px-4 py-4">
           {response?.status === 'success' && response.result ? (
             <div className="space-y-4">
-              {/* Main Advice */}
+              {/* Main Answer - Concise 2-3 sentences */}
               <div>
-                <p className="text-gray-100 text-sm leading-relaxed">{response.result.advice}</p>
+                <p className="text-gray-100 text-base leading-relaxed">{response.result.answer}</p>
               </div>
 
-              {/* Reasoning Section */}
-              {response.result.reasoning && (
+              {/* Twitter Posting Info */}
+              {response.result.twitter_posted && (
                 <div className="pt-3 border-t border-gray-800">
-                  <h4 className="text-[#1DA1F2] text-xs font-semibold uppercase tracking-wide mb-2">
-                    First-Principles Reasoning
-                  </h4>
-                  <p className="text-gray-300 text-sm leading-relaxed">{response.result.reasoning}</p>
+                  <div className="flex items-start gap-3">
+                    <div className="flex items-center gap-2 text-green-500">
+                      <CheckCircle2 className="h-4 w-4 flex-shrink-0 mt-0.5" />
+                      <span className="text-sm font-medium">Posted to Twitter</span>
+                    </div>
+                    {response.result.twitter_url && (
+                      <a
+                        href={response.result.twitter_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[#1DA1F2] text-sm hover:underline flex items-center gap-1"
+                      >
+                        View Tweet
+                        <ExternalLink className="h-3 w-3" />
+                      </a>
+                    )}
+                  </div>
                 </div>
               )}
 
-              {/* Relevant Examples */}
-              {response.result.relevant_examples && response.result.relevant_examples.length > 0 && (
+              {/* Tweet Preview (Optional - shows formatted tweet content) */}
+              {response.result.twitter_post && (
                 <div className="pt-3 border-t border-gray-800">
-                  <h4 className="text-[#1DA1F2] text-xs font-semibold uppercase tracking-wide mb-2">
-                    Real-World Examples
+                  <h4 className="text-gray-400 text-xs font-medium uppercase tracking-wide mb-2">
+                    Tweet Content
                   </h4>
-                  <ul className="space-y-2">
-                    {response.result.relevant_examples.map((example, i) => (
-                      <li key={i} className="flex gap-2">
-                        <span className="text-[#1DA1F2] mt-1 flex-shrink-0">•</span>
-                        <p className="text-gray-300 text-sm leading-relaxed">{example}</p>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-
-              {/* Action Items */}
-              {response.result.action_items && response.result.action_items.length > 0 && (
-                <div className="pt-3 border-t border-gray-800">
-                  <h4 className="text-[#1DA1F2] text-xs font-semibold uppercase tracking-wide mb-2">
-                    Action Items
-                  </h4>
-                  <ul className="space-y-2">
-                    {response.result.action_items.map((item, i) => (
-                      <li key={i} className="flex gap-2">
-                        <span className="text-[#1DA1F2] mt-1 flex-shrink-0">{i + 1}.</span>
-                        <p className="text-gray-300 text-sm leading-relaxed">{item}</p>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-
-              {/* Musk Quote */}
-              {response.result.musk_quote && (
-                <div className="pt-3 border-t border-gray-800">
-                  <div className="bg-gradient-to-r from-[#1DA1F2]/10 to-transparent border-l-2 border-[#1DA1F2] px-4 py-3 rounded-r-lg">
-                    <p className="text-gray-100 text-sm italic leading-relaxed">
-                      {response.result.musk_quote}
+                  <div className="bg-[#0A0A0A] border border-gray-800 rounded-lg px-3 py-2.5">
+                    <p className="text-gray-300 text-sm leading-relaxed whitespace-pre-wrap">
+                      {response.result.twitter_post}
                     </p>
                   </div>
                 </div>
@@ -225,9 +208,9 @@ function WelcomeScreen({ onPromptClick }: { onPromptClick: (prompt: string) => v
               <Sparkles className="h-12 w-12 text-white" />
             </div>
           </div>
-          <h1 className="text-4xl font-bold text-white">What's keeping you up at night?</h1>
+          <h1 className="text-4xl font-bold text-white">Elon Musk Says</h1>
           <p className="text-gray-400 text-lg">
-            Get advice from Elon Musk's first-principles thinking and real-world experience
+            Get concise advice in Elon's style, instantly posted to Twitter
           </p>
         </div>
 
@@ -285,7 +268,7 @@ function Sidebar({
         {/* Header */}
         <div className="p-4 border-b border-gray-800">
           <div className="flex items-center justify-between mb-3">
-            <h2 className="text-white font-bold text-lg">Ask Elon</h2>
+            <h2 className="text-white font-bold text-lg">Elon Musk Says</h2>
             <Button
               variant="ghost"
               size="icon"
@@ -476,7 +459,7 @@ export default function Home() {
         id: `msg-${Date.now()}-assistant`,
         role: 'assistant',
         content: result.success
-          ? result.response.result?.advice || result.response.message || 'No response'
+          ? result.response.result?.answer || result.response.message || 'No response'
           : result.error || 'Failed to get response',
         timestamp: new Date().toISOString(),
         agentResponse: result.success ? (result.response as AgentResponse) : undefined,
@@ -571,7 +554,7 @@ export default function Home() {
               <div className="bg-gradient-to-br from-[#1DA1F2] to-blue-600 p-2 rounded-lg">
                 <Sparkles className="h-5 w-5 text-white" />
               </div>
-              <h1 className="text-white font-bold text-lg">Ask Elon</h1>
+              <h1 className="text-white font-bold text-lg">Elon Musk Says</h1>
             </div>
           </div>
           <Badge variant="outline" className="border-[#1DA1F2] text-[#1DA1F2]">
@@ -604,7 +587,7 @@ export default function Home() {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={handleKeyDown}
-                placeholder="Describe your challenge..."
+                placeholder="Ask for concise advice..."
                 className="min-h-[80px] max-h-[200px] bg-transparent border-0 text-gray-200 placeholder:text-gray-600 resize-none focus-visible:ring-0 focus-visible:ring-offset-0"
                 disabled={isLoading}
               />
@@ -629,7 +612,7 @@ export default function Home() {
                   ) : (
                     <>
                       <Send className="h-4 w-4 mr-2" />
-                      Ask Elon
+                      Get Elon's Take
                     </>
                   )}
                 </Button>

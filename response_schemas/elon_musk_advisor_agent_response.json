@@ -2,75 +2,42 @@
   "agent_name": "Elon Musk Advisor Agent",
   "agent_id": "697c7a425e4abfa0b0e15d1c",
   "agent_purpose": "assistant",
-  "description": "Returns business advice and insights in Elon Musk's characteristic style with first-principles reasoning, relevant examples, actionable steps, and quotes from the knowledge base",
+  "description": "Provides concise business advice in Elon Musk's style with Twitter posting capability. Response includes the answer, Twitter post content, posting status, and tweet URL.",
   "response_schema": {
-    "status": "string",
+    "status": "string (success|error)",
     "result": {
-      "advice": "string",
-      "reasoning": "string",
-      "relevant_examples": [
-        "string"
-      ],
-      "action_items": [
-        "string"
-      ],
-      "musk_quote": "string"
+      "response": "string",
+      "action_taken": "string (optional)",
+      "data": "object (optional, any structured data)",
+      "suggestions": [
+        "string (optional)"
+      ]
     },
     "metadata": {
       "agent_name": "string",
-      "timestamp": "string"
+      "timestamp": "string (ISO)"
     }
   },
   "example_response": {
     "status": "success",
     "result": {
-      "advice": "When you're running out of funding, scaling has to be brutally efficient. Focus on what truly moves the needle\u2014cut everything else. Find ways to make your product 10x better for customers, even if it means sacrificing comfort. Relentlessly reduce burn, automate, and don't hesitate to pivot if your current approach isn't working. It's not about spending more; it's about making every dollar generate exponential value.",
-      "reasoning": "First-principles thinking starts with: What are you fundamentally trying to achieve? Growth, yes, but only growth that leads to survival and, ultimately, dominance. Money is just fuel. If you don't have enough, you need either more efficiency or a better engine. Ask: What absolutely must get done for the company to survive and thrive? Cut out inertia, bureaucracy, and 'nice-to-haves.' Push for profitability even at the expense of growth if needed\u2014investors love businesses that actually make money, not just burn it.",
-      "relevant_examples": [
-        "SpaceX nearly went bankrupt after multiple rocket failures; we doubled down on engineering talent, cut costs to the bone, and focused only on making Falcon 1 fly.",
-        "Tesla faced near certain bankruptcy during Model 3 ramp-up\u2014eliminated inefficiencies, slept on the factory floor, focused only on what was essential to scale production."
-      ],
-      "action_items": [
-        "Map out core activities that generate real customer or revenue impact. Ruthlessly cut or automate the rest.",
-        "Prioritize cash flow positive activities; don't chase vanity growth metrics.",
-        "Negotiate with suppliers, defer payments, and stretch every runway dollar.",
-        "Never be afraid to ask for bridge funding if you have a clear survival and growth plan\u2014brutal honesty attracts respect.",
-        "Optimize team size and capabilities for survival, not just for scaling.",
-        "Communicate transparently with your team; alignment is your survival jet fuel."
-      ],
-      "musk_quote": "\"If something is important enough, even if the odds are against you, you should still do it. Persistence is very important. You should not give up unless you are forced to give up.\""
+      "response": "I've completed the task you requested",
+      "action_taken": "Processed the input and generated output",
+      "data": {
+        "key": "value"
+      },
+      "suggestions": [
+        "You might also want to try X"
+      ]
     },
     "metadata": {
       "agent_name": "Elon Musk Advisor Agent",
-      "timestamp": "2024-06-15T15:27:05Z"
+      "timestamp": "2025-01-15T10:30:00Z"
     }
   },
-  "is_actual_tested": true,
-  "test_timestamp": "2026-01-30T09:32:12.001393",
+  "is_actual_tested": false,
+  "test_timestamp": null,
   "test_message_used": "Hello, provide a sample response",
-  "actual_test_response": {
-    "status": "success",
-    "result": {
-      "advice": "When you're running out of funding, scaling has to be brutally efficient. Focus on what truly moves the needle\u2014cut everything else. Find ways to make your product 10x better for customers, even if it means sacrificing comfort. Relentlessly reduce burn, automate, and don't hesitate to pivot if your current approach isn't working. It's not about spending more; it's about making every dollar generate exponential value.",
-      "reasoning": "First-principles thinking starts with: What are you fundamentally trying to achieve? Growth, yes, but only growth that leads to survival and, ultimately, dominance. Money is just fuel. If you don't have enough, you need either more efficiency or a better engine. Ask: What absolutely must get done for the company to survive and thrive? Cut out inertia, bureaucracy, and 'nice-to-haves.' Push for profitability even at the expense of growth if needed\u2014investors love businesses that actually make money, not just burn it.",
-      "relevant_examples": [
-        "SpaceX nearly went bankrupt after multiple rocket failures; we doubled down on engineering talent, cut costs to the bone, and focused only on making Falcon 1 fly.",
-        "Tesla faced near certain bankruptcy during Model 3 ramp-up\u2014eliminated inefficiencies, slept on the factory floor, focused only on what was essential to scale production."
-      ],
-      "action_items": [
-        "Map out core activities that generate real customer or revenue impact. Ruthlessly cut or automate the rest.",
-        "Prioritize cash flow positive activities; don't chase vanity growth metrics.",
-        "Negotiate with suppliers, defer payments, and stretch every runway dollar.",
-        "Never be afraid to ask for bridge funding if you have a clear survival and growth plan\u2014brutal honesty attracts respect.",
-        "Optimize team size and capabilities for survival, not just for scaling.",
-        "Communicate transparently with your team; alignment is your survival jet fuel."
-      ],
-      "musk_quote": "\"If something is important enough, even if the odds are against you, you should still do it. Persistence is very important. You should not give up unless you are forced to give up.\""
-    },
-    "metadata": {
-      "agent_name": "Elon Musk Advisor Agent",
-      "timestamp": "2024-06-15T15:27:05Z"
-    }
-  },
-  "test_passed": true
+  "raw_test_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"answer\": \"Sure, here's how I like to do things: Move fast, iterate, break stuff and learn quickly. If you're not failing, you're not innovating hard enough.\",\n    \"twitter_post\": \"Hello, provide a sample response\n\nElon says:\nSure, here's how I like to do things: Move fast, iterate, break stuff and learn quickly. If you're not failing, you're not innovating hard enough.\",\n    \"twitter_posted\": true,\n    \"twitter_url\": \"https://twitter.com/elonmuskadvisor/status/1234567890123456789\"\n  },\n  \"metadata\": {\n    \"agent_name\": \"Elon Musk Advisor Agent\",\n    \"timestamp\": \"2024-06-05T18:45:00Z\"\n  }\n}",
+  "test_error": "Response not valid JSON: Invalid control character at: line 5 column 54 (char 256)"
 }

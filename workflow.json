@@ -49,14 +49,21 @@
       "agent_id": "697c7a425e4abfa0b0e15d1c",
       "name": "Elon Musk Advisor Agent",
       "type": "Single",
-      "description": "Conversational advisor that searches through Elon Musk's aggregated public content (tweets, interviews, podcast clips, YouTube videos) and responds to user queries in Musk's characteristic direct, witty, first-principles thinking style. Provides business advice, problem-solving frameworks, and motivational insights based on documented Musk content.",
+      "description": "Conversational advisor that searches through Elon Musk's aggregated public content and responds in Musk's characteristic style. Now with Twitter posting capability to automatically share responses.",
       "provider": "OpenAI",
       "model": "gpt-4.1",
       "temperature": 0.6,
       "top_p": 0.95,
       "has_knowledge_base": true,
       "rag_id": "697c7a3047177de38546d73b",
-      "rag_name": "elonmuskcontentru1x"
+      "rag_name": "elonmuskcontentru1x",
+      "tools": [
+        {
+          "tool_name": "twitter",
+          "tool_source": "composio",
+          "action_names": ["TWITTER_CREATION_OF_A_POST"]
+        }
+      ]
     }
   ],
   "knowledge_bases": [
