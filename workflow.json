@@ -1,0 +1,72 @@
+{
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "User Query",
+        "nodeCategory": "input",
+        "position": {
+          "x": 100,
+          "y": 200
+        }
+      },
+      {
+        "id": "elon_advisor_agent",
+        "type": "Agent",
+        "label": "Elon Musk Advisor Agent",
+        "nodeCategory": "agent",
+        "agent_id": "697c7a425e4abfa0b0e15d1c",
+        "position": {
+          "x": 400,
+          "y": 200
+        }
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Elon Response",
+        "nodeCategory": "end",
+        "position": {
+          "x": 700,
+          "y": 200
+        }
+      }
+    ],
+    "edges": [
+      {
+        "source": "input_node",
+        "target": "elon_advisor_agent"
+      },
+      {
+        "source": "elon_advisor_agent",
+        "target": "output_node"
+      }
+    ]
+  },
+  "agents": [
+    {
+      "agent_id": "697c7a425e4abfa0b0e15d1c",
+      "name": "Elon Musk Advisor Agent",
+      "type": "Single",
+      "description": "Conversational advisor that searches through Elon Musk's aggregated public content (tweets, interviews, podcast clips, YouTube videos) and responds to user queries in Musk's characteristic direct, witty, first-principles thinking style. Provides business advice, problem-solving frameworks, and motivational insights based on documented Musk content.",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.6,
+      "top_p": 0.95,
+      "has_knowledge_base": true,
+      "rag_id": "697c7a3047177de38546d73b",
+      "rag_name": "elonmuskcontentru1x"
+    }
+  ],
+  "knowledge_bases": [
+    {
+      "rag_id": "697c7a3047177de38546d73b",
+      "name": "Elon Musk Content",
+      "collection_name": "elonmuskcontentru1x",
+      "description": "Aggregated public content from Elon Musk including tweets, interviews, podcast clips, YouTube videos, and speeches for conversational AI advisor"
+    }
+  ],
+  "created_at": "2026-01-30T00:00:00Z",
+  "updated_at": "2026-01-30T00:00:00Z"
+}

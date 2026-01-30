@@ -1,0 +1,34 @@
+{
+  "agent_name": "Elon Musk Advisor Agent",
+  "agent_id": "697c7a425e4abfa0b0e15d1c",
+  "test_message": "How do I scale my startup when I'm running out of funding?",
+  "expected_purpose": "assistant",
+  "timestamp": "2026-01-30T09:32:12.000327",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "advice": "When you're running out of funding, scaling has to be brutally efficient. Focus on what truly moves the needle\u2014cut everything else. Find ways to make your product 10x better for customers, even if it means sacrificing comfort. Relentlessly reduce burn, automate, and don't hesitate to pivot if your current approach isn't working. It's not about spending more; it's about making every dollar generate exponential value.",
+      "reasoning": "First-principles thinking starts with: What are you fundamentally trying to achieve? Growth, yes, but only growth that leads to survival and, ultimately, dominance. Money is just fuel. If you don't have enough, you need either more efficiency or a better engine. Ask: What absolutely must get done for the company to survive and thrive? Cut out inertia, bureaucracy, and 'nice-to-haves.' Push for profitability even at the expense of growth if needed\u2014investors love businesses that actually make money, not just burn it.",
+      "relevant_examples": [
+        "SpaceX nearly went bankrupt after multiple rocket failures; we doubled down on engineering talent, cut costs to the bone, and focused only on making Falcon 1 fly.",
+        "Tesla faced near certain bankruptcy during Model 3 ramp-up\u2014eliminated inefficiencies, slept on the factory floor, focused only on what was essential to scale production."
+      ],
+      "action_items": [
+        "Map out core activities that generate real customer or revenue impact. Ruthlessly cut or automate the rest.",
+        "Prioritize cash flow positive activities; don't chase vanity growth metrics.",
+        "Negotiate with suppliers, defer payments, and stretch every runway dollar.",
+        "Never be afraid to ask for bridge funding if you have a clear survival and growth plan\u2014brutal honesty attracts respect.",
+        "Optimize team size and capabilities for survival, not just for scaling.",
+        "Communicate transparently with your team; alignment is your survival jet fuel."
+      ],
+      "musk_quote": "\"If something is important enough, even if the odds are against you, you should still do it. Persistence is very important. You should not give up unless you are forced to give up.\""
+    },
+    "metadata": {
+      "agent_name": "Elon Musk Advisor Agent",
+      "timestamp": "2024-06-15T15:27:05Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"advice\": \"When you're running out of funding, scaling has to be brutally efficient. Focus on what truly moves the needle\u2014cut everything else. Find ways to make your product 10x better for customers, even if it means sacrificing comfort. Relentlessly reduce burn, automate, and don't hesitate to pivot if your current approach isn't working. It's not about spending more; it's about making every dollar generate exponential value.\",\n    \"reasoning\": \"First-principles thinking starts with: What are you fundamentally trying to achieve? Growth, yes, but only growth that leads to survival and, ultimately, dominance. Money is just fuel. If you don't have enough, you need either more efficiency or a better engine. Ask: What absolutely must get done for the company to survive and thrive? Cut out inertia, bureaucracy, and 'nice-to-haves.' Push for profitability even at the expense of growth if needed\u2014investors love businesses that actually make money, not just burn it.\",\n    \"relevant_examples\": [\n      \"SpaceX nearly went bankrupt after multiple rocket failures; we doubled down on engineering talent, cut costs to the bone, and focused only on making Falcon 1 fly.\",\n      \"Tesla faced near certain bankruptcy during Model 3 ramp-up\u2014eliminated inefficiencies, slept on the factory floor, focused only on what was essential to scale production.\"\n    ],\n    \"action_items\": [\n      \"Map out core activities that generate real customer or revenue impact. Ruthlessly cut or automate the rest.\",\n      \"Prioritize cash flow positive activities; don't chase vanity growth metrics.\",\n      \"Negotiate with suppliers, defer payments, and stretch every runway dollar.\",\n      \"Never be afraid to ask for bridge funding if you have a clear survival and growth plan\u2014brutal honesty attracts respect.\",\n      \"Optimize team size and capabilities for survival, not just for scaling.\",\n      \"Communicate transparently with your team; alignment is your survival jet fuel.\"\n    ],\n    \"musk_quote\": \"\\\"If something is important enough, even if the odds are against you, you should still do it. Persistence is very important. You should not give up unless you are forced to give up.\\\"\"\n  },\n  \"metadata\": {\n    \"agent_name\": \"Elon Musk Advisor Agent\",\n    \"timestamp\": \"2024-06-15T15:27:05Z\"\n  }\n}"
+}

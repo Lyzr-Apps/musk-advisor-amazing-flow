@@ -1,0 +1,30 @@
+{
+  "current_step": "agent_creation_complete",
+  "agents_created": [
+    {
+      "agent_id": "697c7a425e4abfa0b0e15d1c",
+      "name": "Elon Musk Advisor Agent",
+      "type": "Single",
+      "status": "created",
+      "has_knowledge_base": true,
+      "rag_id": "697c7a3047177de38546d73b",
+      "response_schema_saved": true
+    }
+  ],
+  "knowledge_bases_created": [
+    {
+      "rag_id": "697c7a3047177de38546d73b",
+      "name": "Elon Musk Content",
+      "collection_name": "elonmuskcontentru1x",
+      "status": "created"
+    }
+  ],
+  "workflow_created": true,
+  "total_agents": 1,
+  "completed_agents": 1,
+  "next_steps": [
+    "Ingest Elon Musk content (tweets, interviews, videos) into knowledge base",
+    "UI generation",
+    "Integration testing"
+  ]
+}
